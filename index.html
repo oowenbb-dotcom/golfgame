@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#0b1d16" />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <meta name="description" content="Fairway Fury - a 3D golf game for the browser: 3 courses, 54 holes, clubs, and a shot power meter." />
+    <title>Fairway Fury - 3D Golf</title>
+  </head>
+  <body>
+    <div id="app">
+      <canvas id="scene"></canvas>
+
+      <!-- ============ In-game HUD ============ -->
+      <div id="hud" class="hud hidden">
+        <div class="hud-top">
+          <div class="panel hole-panel">
+            <div class="hole-name"><span id="hole-course">Course</span> &middot; Hole <span id="hole-number">1</span></div>
+            <div class="hole-par">Par <span id="hole-par">4</span></div>
+            <div class="hole-strokes">Strokes <span id="hole-strokes">0</span></div>
+          </div>
+
+          <div class="panel center-panel">
+            <div class="target-info">
+              <span id="target-label">To pin</span> <strong id="target-distance">0 m</strong>
+            </div>
+            <div class="wind-info">
+              <span class="wind-arrow" id="wind-arrow">↑</span>
+              <span id="wind-speed">0.0 m/s</span>
+              <span class="dim" id="wind-detail"></span>
+            </div>
+          </div>
+
+          <div class="panel score-panel">
+            <div class="score-line"><span>Total</span><strong id="score-total">0</strong></div>
+            <div class="score-line"><span>To par</span><strong id="score-par">E</strong></div>
+            <button class="ghost-btn" id="btn-scorecard" type="button">Scorecard</button>
+          </div>
+        </div>
+
+        <div class="hud-bottom">
+          <div class="panel club-panel">
+            <div class="panel-label">Club</div>
+            <div class="club-grid" id="club-grid"></div>
+          </div>
+
+          <div class="panel meter-panel">
+            <div class="meter-head">
+              <span id="meter-status">Press <b>SPACE</b> or click to start the power meter</span>
+              <span id="meter-percent"></span>
+            </div>
+            <div class="meter" id="meter">
+              <div class="meter-zone meter-red" id="meter-red" title="Wild shot zone"></div>
+              <div class="meter-zone meter-green" id="meter-green" title="Pure strike zone"></div>
+              <div class="meter-track"></div>
+              <div class="meter-needle" id="meter-needle"></div>
+            </div>
+            <div class="meter-legend">
+              <span class="legend green">PURE = accurate &amp; far</span>
+              <span class="legend red">RED = wild &amp; inaccurate</span>
+            </div>
+          </div>
+
+          <div class="panel map-panel">
+            <div class="panel-label">Hole map</div>
+            <canvas id="minimap" width="220" height="160"></canvas>
+          </div>
+        </div>
+
+        <div class="aim-help" id="aim-help">Drag or <b>&larr; &rarr;</b> to aim &middot; <b>1-8</b> clubs &middot; <b>SPACE</b> swing &middot; <b>C</b> camera &middot; <b>Esc</b> menu</div>
+        <div class="toast-stack" id="toast-stack"></div>
+      </div>
+
+      <!-- ============ Title / menu overlay ============ -->
+      <div id="menu" class="overlay">
+        <div class="menu-card">
+          <h1>FAIRWAY <span>FURY</span></h1>
+          <p class="tagline">Three courses. Fifty-four holes. One swing meter.</p>
+          <div class="menu-actions">
+            <button class="primary-btn" id="btn-play" type="button">Play</button>
+            <button class="ghost-btn" id="btn-how" type="button">How to play</button>
+          </div>
+          <div class="course-list" id="course-list"></div>
+          <p class="credit">Built with Three.js &middot; runs entirely in your browser</p>
+        </div>
+      </div>
+
+      <!-- ============ How to play ============ -->
+      <div id="howto" class="overlay hidden">
+        <div class="menu-card">
+          <h2>How to play</h2>
+          <ul class="howto-list">
+            <li><b>Aim</b> - drag the mouse or press <b>&larr; &rarr;</b> (or <b>A</b>/<b>D</b>) to swing the aim line. <b>W</b>/<b>S</b> and the scroll wheel zoom the camera.</li>
+            <li><b>Club</b> - press <b>1</b>-<b>8</b> or click a club card. Each club has its own distance and accuracy.</li>
+            <li><b>Power meter</b> - press <b>SPACE</b> or click once to start the meter, press again to lock the power.</li>
+            <li><b>Green zone</b> = a pure strike: maximum distance and accuracy.</li>
+            <li><b>Red zone</b> = a wild strike: full power but the shot sprays off line.</li>
+            <li><b>Get down</b> - land the ball on the green, then use the putter to hole out. Ball into the cup = stroke counted.</li>
+            <li><b>Hazards</b> - water costs a penalty stroke, sand kills your roll, and the rough slows the ball down.</li>
+          </ul>
+          <div class="menu-actions"><button class="primary-btn" id="btn-how-close" type="button">Got it</button></div>
+        </div>
+      </div>
+
+      <!-- ============ Scorecard overlay ============ -->
+      <div id="scorecard" class="overlay hidden">
+        <div class="menu-card wide">
+          <h2 id="scorecard-title">Scorecard</h2>
+          <div id="scorecard-body" class="scorecard-body"></div>
+          <div class="menu-actions">
+            <button class="primary-btn" id="btn-scorecard-close" type="button">Close</button>
+            <button class="ghost-btn" id="btn-scorecard-next" type="button">Next hole</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
